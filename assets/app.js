@@ -13,31 +13,32 @@ const CONFIG = {
   hours: 'Open daily, 6:00 AM – 10:00 PM'
 };
 
-/* Static prices. price = number in INR, unit = label shown after it.
+/* Static prices for non-package items. Package prices are intentionally not
+   stored or displayed; customers receive a quote when they call or WhatsApp.
    img = path of the card photo, e.g. 'assets/img/packages/packages1.jpg' */
 const DATA = {
   packages: [
-    { id: 'kashi-darshan', title: 'Kashi Darshan 2N/3D', img: 'assets/img/packages/packages1.jpg', price: 5499, unit: 'per person',
+    { id: 'kashi-darshan', title: 'Kashi Darshan 2N/3D', img: 'assets/img/packages/packages1.jpg',
       tag: 'Most Popular', qty: 'Number of travellers',
       desc: 'Kashi Vishwanath, Ganga Aarti, Sankat Mochan, Sarnath and a sunrise boat ride.',
       points: ['Hotel stay (2 nights)', 'Breakfast included', 'AC car for sightseeing'] },
-    { id: 'ganga-aarti-day', title: 'Ganga Aarti & Ghat Day Tour', img: 'assets/img/packages/gangaartipackage2.jpg', price: 1999, unit: 'per person',
+    { id: 'ganga-aarti-day', title: 'Ganga Aarti & Ghat Day Tour', img: 'assets/img/packages/gangaartipackage2.jpg',
       tag: '1 Day', qty: 'Number of travellers',
       desc: 'Walk the ghats, temple visits and the evening Ganga Aarti at Dashashwamedh.',
       points: ['Local guide', 'Boat ride included', 'Pick up & drop in city'] },
-    { id: 'ayodhya-prayagraj', title: 'Varanasi – Ayodhya – Prayagraj', img: 'assets/img/packages/packages4.jpg', price: 8999, unit: 'per person',
+    { id: 'ayodhya-prayagraj', title: 'Varanasi – Ayodhya – Prayagraj', img: 'assets/img/packages/packages4.jpg',
       tag: '3N/4D', qty: 'Number of travellers',
       desc: 'Covering Ram Janmabhoomi, Hanuman Garh with Triveni Sangam.',
       points: ['3 nights hotel', 'Private AC car', 'Breakfast & driver included'] },
-    { id: 'sarnath-bodhgaya', title: 'Sarnath & Bodh Gaya Buddhist Trail', img: 'assets/img/packages/packages44.jpg', price: 6499, unit: 'per person',
+    { id: 'sarnath-bodhgaya', title: 'Sarnath & Bodh Gaya Buddhist Trail', img: 'assets/img/packages/packages44.jpg',
       tag: '2N/3D', qty: 'Number of travellers',
       desc: 'Sarnath, Mahabodhi Temple and Gaya.',
       points: ['2 nights hotel', 'AC car', 'Guide at Sarnath'] },
-    { id: 'family-holiday', title: 'Family Holiday Package', img: 'assets/img/packages/packagekids.jpg', price: 12999, unit: 'per family (4 pax)',
+    { id: 'family-holiday', title: 'Family Holiday Package', img: 'assets/img/packages/packagekids.jpg',
       tag: 'Family', qty: 'Number of families',
       desc: 'Relaxed 3N/4D with Varanasi, Sarnath and a day of leisure. Kid-friendly pace.',
       points: ['Family room stay', 'All transfers', 'Breakfast included'] },
-    { id: 'honeymoon', title: 'Couple Special', img: 'assets/img/packages/packagesCouple.jpg', price: 14999, unit: 'per couple',
+    { id: 'honeymoon', title: 'Couple Special', img: 'assets/img/packages/packagesCouple.jpg',
       tag: 'Couples', qty: 'Number of couples',
       desc: 'Sunset boat, dinner on the ghats and a private Ac-driven car.',
       points: ['Premium hotel', 'Private boat ride', 'Decorated room'] }
@@ -186,7 +187,7 @@ function renderFooter() {
     <div class="max-w-6xl mx-auto px-4 py-12 grid gap-10 md:grid-cols-3">
       <div>
         <h3 class="font-display text-2xl text-white">${CONFIG.name}</h3>
-        <p class="mt-3 text-sm text-sage-200">Tours, cars, scooters and local services in Varanasi — planned with care, priced clearly, booked on WhatsApp.</p>
+        <p class="mt-3 text-sm text-sage-200">Tours, cars, scooters and local services in Varanasi — planned with care and booked on WhatsApp.</p>
       </div>
       <div>
         <h4 class="font-semibold text-white mb-3">Explore</h4>
@@ -210,6 +211,14 @@ function renderFooter() {
 
 /* ---------------- Cards ---------------- */
 function card(type, i) {
+  const priceArea = type === 'packages'
+    ? `<div>
+         <span class="block text-sm font-semibold text-terra">Price on Call</span>
+         <a href="tel:+${CONFIG.whatsapp}" class="block text-xs text-ink/60 mt-1 hover:text-terra">📞 ${esc(CONFIG.phoneDisplay)}</a>
+       </div>
+       <a href="tel:+${CONFIG.whatsapp}" class="bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition">Call for Price</a>`
+    : `<div><span class="text-2xl font-bold text-saffron-600">${inr(i.price)}</span><span class="block text-xs text-ink/60">${esc(i.unit)}</span></div>
+       <button data-book="${type}:${i.id}" class="bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition">Book Now</button>`;
   return `
   <article class="h-[30rem] bg-white rounded-3xl overflow-hidden shadow-soft border border-sand flex flex-col hover:-translate-y-1 transition duration-300">
     <div class="relative h-60 shrink-0 overflow-hidden bg-gradient-to-br ${GRADS[type]}">
@@ -221,8 +230,7 @@ function card(type, i) {
       <p class="text-sm text-ink/70 mt-1.5 line-clamp-2">${esc(i.desc)}</p>
       <ul class="mt-2 space-y-0.5 text-sm text-ink/80 overflow-hidden">${i.points.map(p => `<li class="flex gap-2"><span class="text-sage-500">✔</span>${esc(p)}</li>`).join('')}</ul>
       <div class="mt-auto pt-3 flex items-end justify-between gap-3">
-        <div><span class="text-2xl font-bold text-saffron-600">${inr(i.price)}</span><span class="block text-xs text-ink/60">${esc(i.unit)}</span></div>
-        <button data-book="${type}:${i.id}" class="bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition">Book Now</button>
+        ${priceArea}
       </div>
     </div>
   </article>`;
@@ -258,10 +266,10 @@ function injectModal() {
         <p id="bm-qty-label" class="text-xs text-ink/60 -mt-2"></p>
         <textarea id="bm-note" rows="2" placeholder="Pick-up location / special request (optional)" class="w-full rounded-xl border border-sand bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sage-200"></textarea>
         <div class="flex items-center justify-between bg-sage-50 rounded-xl px-4 py-3 text-sm">
-          <span class="text-ink/70">Estimated total</span><strong id="bm-total" class="text-sage-700 text-lg"></strong>
+          <span id="bm-pricing-label" class="text-ink/70">Estimated total</span><strong id="bm-total" class="text-sage-700 text-lg"></strong>
         </div>
         <button class="w-full bg-[#25D366] hover:brightness-95 text-white font-semibold py-3 rounded-full">Continue on WhatsApp</button>
-        <p class="text-[11px] text-center text-ink/50">Rates are fixed. Final confirmation is shared on WhatsApp.</p>
+        <p class="text-[11px] text-center text-ink/50">Final pricing and availability are confirmed on WhatsApp.</p>
       </form>
     </div>`;
   document.body.appendChild(m);
@@ -273,8 +281,11 @@ function injectModal() {
     cur = { type, item };
     document.getElementById('bm-type').textContent = TYPE_LABEL[type];
     document.getElementById('bm-title').textContent = item.title;
-    document.getElementById('bm-qty-label').textContent = item.qty + ' · ' + inr(item.price) + ' ' + item.unit;
+    document.getElementById('bm-qty-label').textContent = type === 'packages'
+      ? item.qty + ' · Price on call'
+      : item.qty + ' · ' + inr(item.price) + ' ' + item.unit;
     document.getElementById('bm-qty').value = 1;
+    document.getElementById('bm-pricing-label').textContent = type === 'packages' ? 'Package price' : 'Estimated total';
     const d = document.getElementById('bm-date');
     d.min = new Date().toISOString().split('T')[0];
     updateTotal();
@@ -283,6 +294,11 @@ function injectModal() {
   };
   const close = () => { m.classList.add('hidden'); document.body.classList.remove('overflow-hidden'); };
   const updateTotal = () => {
+    if (!cur) return;
+    if (cur.type === 'packages') {
+      document.getElementById('bm-total').textContent = 'Call for Price';
+      return;
+    }
     const q = Math.max(1, +document.getElementById('bm-qty').value || 1);
     document.getElementById('bm-total').textContent = inr(cur.item.price * q);
   };
@@ -306,13 +322,19 @@ function injectModal() {
       `Namaste ${CONFIG.name}! 🙏`,
       `I would like to book:`,
       ``,
-      `*${TYPE_LABEL[type]}:* ${item.title}`,
-      `*Rate:* ${inr(item.price)} ${item.unit}`,
+      `*${TYPE_LABEL[type]}:* ${item.title}`
+    ];
+    if (type === 'packages') {
+      lines.push(`*Price:* Please share the current package price`);
+    } else {
+      lines.push(`*Rate:* ${inr(item.price)} ${item.unit}`);
+      lines.push(`*Estimated total:* ${inr(item.price * q)}`);
+    }
+    lines.push(
       `*${item.qty}:* ${q}`,
       `*${dateLabel}:* ${document.getElementById('bm-date').value}`,
-      `*Estimated total:* ${inr(item.price * q)}`,
       `*Name:* ${document.getElementById('bm-name').value.trim()}`
-    ];
+    );
     if (note) lines.push(`*Note:* ${note}`);
     lines.push('', 'Please confirm availability. Thank you!');
     window.open(waLink(lines.join('\n')), '_blank', 'noopener');
