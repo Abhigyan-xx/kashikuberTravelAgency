@@ -72,27 +72,27 @@ const DATA = {
   ],
 
   scooters: [
-    { id: 'activa', title: 'Honda Activa 6G', img: 'assets/img/scooters/scooters1.jpg', price: 400, unit: 'per day', qty: 'Number of days',
+    { id: 'activa', title: 'Honda Activa 6G', img: 'assets/img/scooters/activa-product.svg', alt: 'Illustration of a Honda Activa 6G scooter', price: 400, unit: 'per day', qty: 'Number of days',
       tag: 'Best Seller',
       desc: 'Easy to ride, light on fuel — ideal for narrow Varanasi lanes.',
       points: ['Helmet included', 'Petrol extra', 'ID proof required'] },
-    { id: 'jupiter', title: 'TVS Jupiter', img: 'assets/img/scooters/scooters2.jpg', price: 450, unit: 'per day', qty: 'Number of days',
+    { id: 'jupiter', title: 'TVS Jupiter', img: 'assets/img/scooters/jupiter-product.svg', alt: 'Illustration of a TVS Jupiter scooter', price: 450, unit: 'per day', qty: 'Number of days',
       tag: 'Comfort',
       desc: 'Smooth ride with large under-seat storage.',
       points: ['Helmet included', 'Petrol extra', 'ID proof required'] },
-    { id: 'access', title: 'Suzuki Access 125', img: 'assets/img/scooters/scooters3.jpg', price: 450, unit: 'per day', qty: 'Number of days',
+    { id: 'access', title: 'Suzuki Access 125', img: 'assets/img/scooters/access-product.svg', alt: 'Illustration of a Suzuki Access 125 scooter', price: 450, unit: 'per day', qty: 'Number of days',
       tag: 'Powerful',
       desc: 'A 125cc scooter with more pick-up for longer rides to Sarnath.',
       points: ['Helmet included', 'Petrol extra', 'ID proof required'] },
-    { id: 'ola-s1', title: 'Electric Scooter (Ola S1)', img: 'assets/img/scooters/scooters4.jpg', price: 550, unit: 'per day', qty: 'Number of days',
+    { id: 'ola-s1', title: 'Electric Scooter (Ola S1)', img: 'assets/img/scooters/ola-s1-product.svg', alt: 'Illustration of an Ola S1 electric scooter', price: 550, unit: 'per day', qty: 'Number of days',
       tag: 'Electric',
       desc: 'Silent, eco-friendly and zero fuel cost. Around 100 km per charge.',
       points: ['Helmet included', 'Charger on request', 'ID proof required'] },
-    { id: 'vespa', title: 'Vespa 125', img: 'assets/img/scooters/scooters5.jpg', price: 650, unit: 'per day', qty: 'Number of days',
+    { id: 'vespa', title: 'Vespa 125', img: 'assets/img/scooters/vespa-product.svg', alt: 'Illustration of a Vespa 125 scooter', price: 650, unit: 'per day', qty: 'Number of days',
       tag: 'Classic Style',
       desc: 'Retro looks for a stylish ride along the ghats.',
       points: ['Helmet included', 'Petrol extra', 'ID proof required'] },
-    { id: 'weekly', title: 'Weekly Scooter Plan', img: 'assets/img/scooters/scooters6.jpg', price: 2400, unit: 'per week', qty: 'Number of weeks',
+    { id: 'weekly', title: 'Weekly Scooter Plan', img: 'assets/img/scooters/weekly-product.svg', alt: 'Illustration of a scooter for the weekly rental plan', price: 2400, unit: 'per week', qty: 'Number of weeks',
       tag: 'Save More',
       desc: 'Any Activa / Jupiter / Access for 7 days at a discounted rate.',
       points: ['Helmet included', 'Free service support', 'ID proof required'] }
@@ -250,7 +250,7 @@ function card(type, i) {
   return `
   <article class="h-[30rem] bg-white rounded-3xl overflow-hidden shadow-soft border border-sand flex flex-col hover:-translate-y-1 transition duration-300">
     <div class="relative h-60 shrink-0 overflow-hidden bg-gradient-to-br ${GRADS[type]}">
-      <img src="${esc(i.img || `assets/img/${type}/${i.id}.jpg`)}" alt="${esc(i.title)}" loading="lazy" onerror="imgFallback(this)" class="absolute inset-0 w-full h-full object-cover object-center">
+      <img src="${esc(i.img || `assets/img/${type}/${i.id}.jpg`)}" alt="${esc(i.alt || i.title)}" loading="lazy" onerror="imgFallback(this)" class="absolute inset-0 w-full h-full ${type === 'scooters' ? 'object-contain bg-white' : 'object-cover'} object-center">
       <span class="absolute top-3 left-3 bg-cream/95 text-sage-700 text-xs font-semibold px-3 py-1 rounded-full">${esc(i.tag)}</span>
     </div>
     <div class="p-4 flex flex-col flex-1 min-h-0">
