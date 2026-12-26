@@ -100,21 +100,21 @@ const DATA = {
 
   services: [
     { id: 'boat-ride', title: 'Ganga Boat Ride', img: 'assets/img/services/boatRide.jpg', price: 500, unit: 'per person (shared)', qty: 'Number of persons',
-      tag: 'Nature & Culture',
-      desc: 'Witness the Ganga Aarti from the river. Private boat from ₹1,500.',
-      points: ['Life jackets provided', 'Private boat available'] },
-    { id: 'railway-pickup', title: 'Railway Station Pick-up & Drop', img: 'assets/img/services/stationsjn.jpg', price: 600, unit: 'per trip', qty: 'Number of trips',
-      tag: 'Varanasi Jn · Kashi · Banaras',
-      desc: 'On-time AC car pick-up or drop at Varanasi Junction and Banaras stations.',
+      tag: 'River experiences', icon: '🚤', cta: 'Plan a boat ride',
+      desc: 'See Varanasi’s ghats and evening Ganga Aarti from the river. Choose a shared ride or ask about a private boat.',
+      points: ['Shared and private options', 'Life jackets provided', 'Evening Aarti rides'] },
+    { id: 'railway-pickup', title: 'Varanasi Railway Station Pickup', img: 'assets/img/services/stationsjn.jpg', price: 600, unit: 'per trip', qty: 'Number of trips',
+      tag: 'Easy arrivals', icon: '🚉', cta: 'Arrange a pickup',
+      desc: 'Start your visit smoothly with an AC car pickup or drop from Varanasi Junction, Kashi, or Banaras station.',
       points: ['Train-time tracking', 'AC sedan', 'Luggage assistance'] },
-    { id: 'pre-wedding', title: 'Pre-Wedding Shoot', img: 'assets/img/services/prewedding.jpg', price: 15000, unit: 'per shoot', qty: 'Number of shoots',
-      tag: 'Photo + Video',
-      desc: 'Cinematic pre-wedding photography at the Varanasi ghats and heritage spots.',
-      points: ['Photographer + videographer', '60+ edited photos', 'Outfit change support'] },
-    { id: 'hotel-booking', title: 'Hotel Booking', img: 'assets/img/services/hotelService.jpg', price: 1200, unit: 'per night (from)', qty: 'Number of nights',
-      tag: 'Budget to Premium',
-      desc: 'Verified hotels and guest houses near the ghats and Kashi Vishwanath at our partner rates.',
-      points: ['Verified stays', 'Ghat-view rooms', 'Free cancellation on select'] }
+    { id: 'pre-wedding', title: 'Pre-Wedding Photoshoot', img: 'assets/img/services/prewedding.jpg', price: 15000, unit: 'per shoot', qty: 'Number of shoots',
+      tag: 'Made for your moments', icon: '📸', cta: 'Plan your shoot',
+      desc: 'Capture your story with a cinematic photo and video shoot at Varanasi’s ghats and heritage locations.',
+      points: ['Photographer and videographer', '60+ edited photos', 'Outfit change support'] },
+    { id: 'hotel-booking', title: 'Hotels Near Varanasi Ghats', img: 'assets/img/services/hotelservice.jpg', price: 1200, unit: 'per night (from)', qty: 'Number of nights',
+      tag: 'Stays for every budget', icon: '🏨', cta: 'Find a stay',
+      desc: 'Find verified hotels and guest houses near the ghats and Kashi Vishwanath, from budget stays to premium rooms.',
+      points: ['Verified stays', 'Ghat-view rooms available', 'Free cancellation on select stays'] }
   ]
 };
 
@@ -145,12 +145,20 @@ const NAV = [
   ['#/contact', 'Contact Us', 'contact']
 ];
 const TITLES = {
-  'home': 'Shri Kuber Travel Agency | Varanasi Tours, Cars, Scooters & Services',
-  'packages': 'Our Packages | Shri Kuber Travel Agency',
-  'rent-car': 'Rent a Car in Varanasi | Shri Kuber Travel Agency',
-  'rent-scooter': 'Rent a Scooter in Varanasi | Shri Kuber Travel Agency',
-  'services': 'Our Services | Shri Kuber Travel Agency',
+  'home': 'Varanasi Tours, Boat Rides & Travel | Shri Kashi Kuber',
+  'packages': 'Varanasi Tour Packages | Shri Kashi Kuber Travel Agency',
+  'rent-car': 'Car Rental in Varanasi | Shri Kashi Kuber Travel Agency',
+  'rent-scooter': 'Scooter Rental in Varanasi | Shri Kashi Kuber Travel Agency',
+  'services': 'Boat Rides, Station Pickup & Hotels in Varanasi | Shri Kashi Kuber',
   'contact': 'Contact Us | Shri Kuber Travel Agency'
+};
+const META_DESCRIPTIONS = {
+  'home': 'Plan your Varanasi visit with Shri Kashi Kuber Travel Agency. Explore local tour packages, Ganga boat rides, station pickups, car and scooter rentals, and hotel stays.',
+  'packages': 'Explore Varanasi and nearby destinations with local tour packages from Shri Kashi Kuber Travel Agency. Call for a personalised package quote.',
+  'rent-car': 'Book an AC car with a local driver for Varanasi sightseeing, airport transfers, and outstation trips with Shri Kashi Kuber Travel Agency.',
+  'rent-scooter': 'Explore Varanasi at your own pace with a scooter rental from Shri Kashi Kuber Travel Agency. Helmet included; contact us for availability.',
+  'services': 'Arrange a Ganga boat ride, Varanasi railway station pickup, pre-wedding photoshoot, or a hotel near the ghats with our local team.',
+  'contact': 'Contact Shri Kashi Kuber Travel Agency in Varanasi to plan a tour, arrange transport, book a boat ride, or find a hotel.'
 };
 const NAV_ACTIVE = ['text-terra'];
 const NAV_IDLE = ['text-ink/80', 'hover:text-terra'];
@@ -211,6 +219,26 @@ function renderFooter() {
 
 /* ---------------- Cards ---------------- */
 function card(type, i) {
+  if (type === 'services') {
+    return `
+    <article class="service-card">
+      <div class="service-card__media">
+        <img src="${esc(i.img)}" alt="${esc(i.title)}" loading="lazy" onerror="imgFallback(this)">
+        <span class="service-card__tag">${esc(i.tag)}</span>
+        <span class="service-card__icon" aria-hidden="true">${esc(i.icon)}</span>
+      </div>
+      <div class="service-card__body">
+        <h3>${esc(i.title)}</h3>
+        <p class="service-card__description">${esc(i.desc)}</p>
+        <ul class="service-card__features">${i.points.map(p => `<li><span aria-hidden="true">✓</span>${esc(p)}</li>`).join('')}</ul>
+        <div class="service-card__footer">
+          <div class="service-card__price"><span>${inr(i.price)}</span><small>${esc(i.unit)}</small></div>
+          <button data-book="${type}:${i.id}" class="service-card__button">${esc(i.cta)} <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </article>`;
+  }
+
   const priceArea = type === 'packages'
     ? `<div>
          <span class="block text-sm font-semibold text-terra">Price on Call</span>
@@ -398,6 +426,10 @@ function route() {
   app.innerHTML = document.getElementById('tpl-' + key).innerHTML;
   app.classList.remove('page-in'); void app.offsetWidth; app.classList.add('page-in');
   document.title = TITLES[key];
+  const description = META_DESCRIPTIONS[key];
+  document.querySelector('meta[name="description"]').content = description;
+  document.querySelector('meta[property="og:title"]').content = TITLES[key];
+  document.querySelector('meta[property="og:description"]').content = description;
   setActiveNav(key);
   renderLists();
   bindContactForm();
