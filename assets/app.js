@@ -161,6 +161,7 @@ const NAV = [
   ['#/rent-car', 'Rent Car', 'rent-car'],
   ['#/rent-scooter', 'Rent Scooter', 'rent-scooter'],
   ['#/tourGuide', 'Tour Guide', 'tourGuide'],
+  ['#/saree-shop', 'Saree Shop', 'saree-shop'],
   ['#/services', 'Our Services', 'services'],
   ['#/contact', 'Contact Us', 'contact']
 ];
@@ -170,6 +171,7 @@ const TITLES = {
   'rent-car': 'Car Rental in Varanasi | Shri Kashi Kuber Travel Agency',
   'rent-scooter': 'Scooter Rental in Varanasi | Shri Kashi Kuber Travel Agency',
   'tourGuide': 'Tour Guide in Varanasi | Shri Kashi Kuber Travel Agency',
+  'saree-shop': 'Our Saree Shop | Sanorita Sarees by Parul, Varanasi',
   'services': 'Boat Rides, Station Pickup & Hotels in Varanasi | Shri Kashi Kuber',
   'contact': 'Contact Us | Shri Kuber Travel Agency'
 };
@@ -179,6 +181,7 @@ const META_DESCRIPTIONS = {
   'rent-car': 'Book an AC car with a local driver for Varanasi sightseeing, airport transfers, and outstation trips with Shri Kashi Kuber Travel Agency.',
   'rent-scooter': 'Explore Varanasi at your own pace with a scooter rental from Shri Kashi Kuber Travel Agency. Helmet included; contact us for availability.',
   'tourGuide': 'Explore the old city of Varanasi and sights across the city with a local tour guide from Shri Kashi Kuber Travel Agency.',
+  'saree-shop': 'Visit Sanorita Sarees by Parul at Kuber Complex, Rathyatra Crossing, Varanasi. Explore the saree collection and read Google reviews.',
   'services': 'Arrange a Ganga boat ride, Varanasi railway station pickup, pre-wedding photoshoot, or a hotel near the ghats with our local team.',
   'contact': 'Contact Shri Kashi Kuber Travel Agency in Varanasi to plan a tour, arrange transport, book a boat ride, or find a hotel.'
 };
