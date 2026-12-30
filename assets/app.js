@@ -72,30 +72,22 @@ const DATA = {
   ],
 
   scooters: [
-    { id: 'activa', title: 'Honda Activa 6G', img: 'assets/img/scooters/activa-product.svg', alt: 'Illustration of a Honda Activa 6G scooter', price: 400, unit: 'per day', qty: 'Number of days',
-      tag: 'Best Seller',
-      desc: 'Easy to ride, light on fuel — ideal for narrow Varanasi lanes.',
+    { id: 'access-scooter', title: 'Access Scooter', img: 'assets/img/scooters/access-scooter.jpg', alt: 'White Access scooter', price: 450, unit: 'per day', qty: 'Number of days',
+      tag: 'Easy to ride',
+      desc: 'A comfortable scooter for exploring Varanasi at your own pace.',
       points: ['Helmet included', 'Petrol extra', 'ID proof required'] },
-    { id: 'jupiter', title: 'TVS Jupiter', img: 'assets/img/scooters/jupiter-product.svg', alt: 'Illustration of a TVS Jupiter scooter', price: 450, unit: 'per day', qty: 'Number of days',
-      tag: 'Comfort',
-      desc: 'Smooth ride with large under-seat storage.',
+    { id: 'nitro-scooter', title: 'Nitro Scooter', img: 'assets/img/scooters/nitro-scooter.jpg', alt: 'Red and black Nitro scooter', unit: 'per day', qty: 'Number of days',
+      tag: 'Sporty ride',
+      desc: 'A sporty scooter option for getting around the city.',
       points: ['Helmet included', 'Petrol extra', 'ID proof required'] },
-    { id: 'access', title: 'Suzuki Access 125', img: 'assets/img/scooters/access-product.svg', alt: 'Illustration of a Suzuki Access 125 scooter', price: 450, unit: 'per day', qty: 'Number of days',
-      tag: 'Powerful',
-      desc: 'A 125cc scooter with more pick-up for longer rides to Sarnath.',
+    { id: 'tvs-scooter', title: 'TVS Scooter', img: 'assets/img/scooters/tvs-scooter.jpg', alt: 'Purple TVS scooter', price: 450, unit: 'per day', qty: 'Number of days',
+      tag: 'Smooth ride',
+      desc: 'A smooth and comfortable ride for local sightseeing.',
       points: ['Helmet included', 'Petrol extra', 'ID proof required'] },
-    { id: 'ola-s1', title: 'Electric Scooter (Ola S1)', img: 'assets/img/scooters/ola-s1-product.svg', alt: 'Illustration of an Ola S1 electric scooter', price: 550, unit: 'per day', qty: 'Number of days',
-      tag: 'Electric',
-      desc: 'Silent, eco-friendly and zero fuel cost. Around 100 km per charge.',
-      points: ['Helmet included', 'Charger on request', 'ID proof required'] },
-    { id: 'vespa', title: 'Vespa 125', img: 'assets/img/scooters/vespa-product.svg', alt: 'Illustration of a Vespa 125 scooter', price: 650, unit: 'per day', qty: 'Number of days',
-      tag: 'Classic Style',
-      desc: 'Retro looks for a stylish ride along the ghats.',
-      points: ['Helmet included', 'Petrol extra', 'ID proof required'] },
-    { id: 'weekly', title: 'Weekly Scooter Plan', img: 'assets/img/scooters/weekly-product.svg', alt: 'Illustration of a scooter for the weekly rental plan', price: 2400, unit: 'per week', qty: 'Number of weeks',
-      tag: 'Save More',
-      desc: 'Any Activa / Jupiter / Access for 7 days at a discounted rate.',
-      points: ['Helmet included', 'Free service support', 'ID proof required'] }
+    { id: 'activa-scooter', title: 'Activa Scooter', img: 'assets/img/scooters/activa-scooter.jpg', alt: 'Golden Activa scooter', price: 400, unit: 'per day', qty: 'Number of days',
+      tag: 'Popular choice',
+      desc: 'An easy-to-ride scooter for exploring Varanasi’s lanes.',
+      points: ['Helmet included', 'Petrol extra', 'ID proof required'] }
   ],
 
   services: [
@@ -136,11 +128,39 @@ const waLink = text => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURICompone
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 /* ---------------- Header / Footer ---------------- */
+const GUEST_SLIDES = [
+  {
+    image: 'assets/img/guest-moments/guest-stay.jpg',
+    alt: 'Guests sharing a moment during their visit',
+    title: 'Welcoming stays',
+    caption: 'A warm group moment during a Varanasi visit.'
+  },
+  {
+    image: 'assets/img/guest-moments/group-stay.jpg',
+    alt: 'A group of guests together at their accommodation',
+    title: 'Group memories',
+    caption: 'Travel is better when shared with family and friends.'
+  },
+  {
+    image: 'assets/img/guest-moments/group-outing.jpg',
+    alt: 'A group visiting a temple together',
+    title: 'Temple visits',
+    caption: 'A shared moment during a group temple visit.'
+  },
+  {
+    image: 'assets/img/guest-moments/guided-visit.jpg',
+    alt: 'Guests gathered together during a temple visit',
+    title: 'Local experiences',
+    caption: 'Guests exploring a sacred landmark together.'
+  }
+];
+
 const NAV = [
   ['#/', 'Home', 'home'],
   ['#/packages', 'Our Packages', 'packages'],
   ['#/rent-car', 'Rent Car', 'rent-car'],
   ['#/rent-scooter', 'Rent Scooter', 'rent-scooter'],
+  ['#/tourGuide', 'Tour Guide', 'tourGuide'],
   ['#/services', 'Our Services', 'services'],
   ['#/contact', 'Contact Us', 'contact']
 ];
@@ -149,6 +169,7 @@ const TITLES = {
   'packages': 'Varanasi Tour Packages | Shri Kashi Kuber Travel Agency',
   'rent-car': 'Car Rental in Varanasi | Shri Kashi Kuber Travel Agency',
   'rent-scooter': 'Scooter Rental in Varanasi | Shri Kashi Kuber Travel Agency',
+  'tourGuide': 'Tour Guide in Varanasi | Shri Kashi Kuber Travel Agency',
   'services': 'Boat Rides, Station Pickup & Hotels in Varanasi | Shri Kashi Kuber',
   'contact': 'Contact Us | Shri Kuber Travel Agency'
 };
@@ -157,6 +178,7 @@ const META_DESCRIPTIONS = {
   'packages': 'Explore Varanasi and nearby destinations with local tour packages from Shri Kashi Kuber Travel Agency. Call for a personalised package quote.',
   'rent-car': 'Book an AC car with a local driver for Varanasi sightseeing, airport transfers, and outstation trips with Shri Kashi Kuber Travel Agency.',
   'rent-scooter': 'Explore Varanasi at your own pace with a scooter rental from Shri Kashi Kuber Travel Agency. Helmet included; contact us for availability.',
+  'tourGuide': 'Explore the old city of Varanasi and sights across the city with a local tour guide from Shri Kashi Kuber Travel Agency.',
   'services': 'Arrange a Ganga boat ride, Varanasi railway station pickup, pre-wedding photoshoot, or a hotel near the ghats with our local team.',
   'contact': 'Contact Shri Kashi Kuber Travel Agency in Varanasi to plan a tour, arrange transport, book a boat ride, or find a hotel.'
 };
@@ -191,6 +213,32 @@ function renderFooter() {
   const el = document.getElementById('site-footer');
   if (!el) return;
   el.innerHTML = `
+  <section class="border-y border-sand bg-gradient-to-b from-cream to-sage-50" data-guest-carousel aria-label="Guest moments photo carousel">
+    <div class="max-w-6xl mx-auto px-4 py-14 md:py-20">
+      <div class="mb-7 text-center">
+        <p class="text-sm font-semibold uppercase tracking-[.18em] text-terra">Real photos, lasting memories</p>
+        <h2 class="mt-2 font-display text-3xl md:text-4xl text-sage-900">Guest Moments</h2>
+        <p class="mx-auto mt-3 max-w-xl text-sm leading-6 text-ink/70">A few moments from the stays, group outings, and visits our guests share with us.</p>
+      </div>
+      <div class="grid overflow-hidden rounded-[2rem] border border-sand bg-white shadow-soft md:grid-cols-[1.15fr_.85fr]">
+        <div class="relative aspect-[4/3] bg-sand md:aspect-auto md:min-h-[25rem]">
+          <img data-guest-image src="${GUEST_SLIDES[0].image}" alt="${GUEST_SLIDES[0].alt}" class="absolute inset-0 h-full w-full object-cover transition-opacity duration-500" fetchpriority="low">
+        </div>
+        <div class="flex flex-col justify-center p-6 md:p-10">
+          <p class="text-sm font-semibold text-saffron-700">A glimpse of the journey</p>
+          <h3 data-guest-title class="mt-3 font-display text-3xl text-sage-900">${GUEST_SLIDES[0].title}</h3>
+          <p data-guest-caption aria-live="off" class="mt-3 min-h-12 leading-7 text-ink/70">${GUEST_SLIDES[0].caption}</p>
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <button type="button" data-guest-prev aria-label="Previous guest photo" class="grid h-11 w-11 place-items-center rounded-full border border-sand text-sage-800 transition hover:bg-sage-50">←</button>
+            <button type="button" data-guest-next aria-label="Next guest photo" class="grid h-11 w-11 place-items-center rounded-full border border-sand text-sage-800 transition hover:bg-sage-50">→</button>
+            <button type="button" data-guest-toggle aria-label="Pause automatic photo rotation" class="ml-auto rounded-full bg-sage-50 px-4 py-2 text-sm font-semibold text-sage-800 transition hover:bg-sage-100">Pause</button>
+          </div>
+          <div data-guest-dots role="group" aria-label="Choose a guest photo" class="mt-5 flex items-center gap-2"></div>
+          <a data-wa="Namaste Shri Kashi Kuber Travel Agency! I would like to plan a Varanasi trip. Please help me with the available services." class="mt-7 inline-flex w-fit cursor-pointer items-center gap-2 font-semibold text-terra hover:underline">Plan your Varanasi visit <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
   <footer class="bg-sage-900 text-sage-100 mt-20">
     <div class="max-w-6xl mx-auto px-4 py-12 grid gap-10 md:grid-cols-3">
       <div>
@@ -215,6 +263,75 @@ function renderFooter() {
      class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-[#25D366] text-white grid place-items-center shadow-soft hover:scale-105 transition">
     <span class="text-2xl">💬</span>
   </a>`;
+  initGuestCarousel(el.querySelector('[data-guest-carousel]'));
+}
+
+function initGuestCarousel(carousel) {
+  const image = carousel.querySelector('[data-guest-image]');
+  const title = carousel.querySelector('[data-guest-title]');
+  const caption = carousel.querySelector('[data-guest-caption]');
+  const dots = carousel.querySelector('[data-guest-dots]');
+  const toggle = carousel.querySelector('[data-guest-toggle]');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let activeIndex = 0;
+  let timer = null;
+  let manuallyPaused = false;
+  let hovered = false;
+  let focused = false;
+
+  const setSlide = index => {
+    activeIndex = (index + GUEST_SLIDES.length) % GUEST_SLIDES.length;
+    const slide = GUEST_SLIDES[activeIndex];
+    image.src = slide.image;
+    image.alt = slide.alt;
+    title.textContent = slide.title;
+    caption.textContent = slide.caption;
+    dots.querySelectorAll('button').forEach((dot, dotIndex) => {
+      const active = dotIndex === activeIndex;
+      dot.setAttribute('aria-current', active ? 'true' : 'false');
+      dot.querySelector('span').className = `block h-2.5 rounded-full transition-all ${active ? 'w-8 bg-terra' : 'w-2.5 bg-sage-300 hover:bg-sage-500'}`;
+    });
+  };
+
+  dots.innerHTML = GUEST_SLIDES.map((slide, index) => `
+    <button type="button" data-guest-index="${index}" aria-label="Show photo: ${slide.title}" aria-current="${index === 0}">
+      <span class="block h-2.5 rounded-full transition-all ${index === 0 ? 'w-8 bg-terra' : 'w-2.5 bg-sage-300 hover:bg-sage-500'}"></span>
+    </button>`).join('');
+
+  const syncTimer = () => {
+    if (timer) window.clearInterval(timer);
+    timer = null;
+    toggle.hidden = prefersReducedMotion.matches;
+    toggle.textContent = manuallyPaused ? 'Play' : 'Pause';
+    toggle.setAttribute('aria-label', manuallyPaused ? 'Resume automatic photo rotation' : 'Pause automatic photo rotation');
+    if (!prefersReducedMotion.matches && !manuallyPaused && !hovered && !focused && !document.hidden) {
+      timer = window.setInterval(() => setSlide(activeIndex + 1), 6500);
+    }
+  };
+
+  carousel.querySelector('[data-guest-prev]').addEventListener('click', () => setSlide(activeIndex - 1));
+  carousel.querySelector('[data-guest-next]').addEventListener('click', () => setSlide(activeIndex + 1));
+  dots.addEventListener('click', event => {
+    const button = event.target.closest('[data-guest-index]');
+    if (button) setSlide(Number(button.dataset.guestIndex));
+  });
+  toggle.addEventListener('click', () => {
+    manuallyPaused = !manuallyPaused;
+    syncTimer();
+  });
+  carousel.addEventListener('mouseenter', () => { hovered = true; syncTimer(); });
+  carousel.addEventListener('mouseleave', () => { hovered = false; syncTimer(); });
+  carousel.addEventListener('focusin', () => { focused = true; syncTimer(); });
+  carousel.addEventListener('focusout', event => {
+    if (!carousel.contains(event.relatedTarget)) {
+      focused = false;
+      syncTimer();
+    }
+  });
+  document.addEventListener('visibilitychange', syncTimer);
+  if (prefersReducedMotion.addEventListener) prefersReducedMotion.addEventListener('change', syncTimer);
+  else prefersReducedMotion.addListener(syncTimer);
+  syncTimer();
 }
 
 /* ---------------- Cards ---------------- */
@@ -245,6 +362,9 @@ function card(type, i) {
          <a href="tel:+${CONFIG.whatsapp}" class="block text-xs text-ink/60 mt-1 hover:text-terra">📞 ${esc(CONFIG.phoneDisplay)}</a>
        </div>
        <a href="tel:+${CONFIG.whatsapp}" class="bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition">Call for Price</a>`
+    : type === 'scooters' && i.price == null
+    ? `<div><span class="block text-sm font-semibold text-sage-700">Contact for rate</span><span class="block text-xs text-ink/60">${esc(i.unit)}</span></div>
+       <button data-book="${type}:${i.id}" class="bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition">Ask for Rate</button>`
     : `<div><span class="text-2xl font-bold text-saffron-600">${inr(i.price)}</span><span class="block text-xs text-ink/60">${esc(i.unit)}</span></div>
        <button data-book="${type}:${i.id}" class="bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition">Book Now</button>`;
   return `
@@ -311,9 +431,11 @@ function injectModal() {
     document.getElementById('bm-title').textContent = item.title;
     document.getElementById('bm-qty-label').textContent = type === 'packages'
       ? item.qty + ' · Price on call'
-      : item.qty + ' · ' + inr(item.price) + ' ' + item.unit;
+      : item.price == null
+        ? item.qty + ' · Price on request'
+        : item.qty + ' · ' + inr(item.price) + ' ' + item.unit;
     document.getElementById('bm-qty').value = 1;
-    document.getElementById('bm-pricing-label').textContent = type === 'packages' ? 'Package price' : 'Estimated total';
+    document.getElementById('bm-pricing-label').textContent = type === 'packages' || item.price == null ? 'Price' : 'Estimated total';
     const d = document.getElementById('bm-date');
     d.min = new Date().toISOString().split('T')[0];
     updateTotal();
@@ -323,8 +445,8 @@ function injectModal() {
   const close = () => { m.classList.add('hidden'); document.body.classList.remove('overflow-hidden'); };
   const updateTotal = () => {
     if (!cur) return;
-    if (cur.type === 'packages') {
-      document.getElementById('bm-total').textContent = 'Call for Price';
+    if (cur.type === 'packages' || cur.item.price == null) {
+      document.getElementById('bm-total').textContent = cur.item.price == null ? 'Ask for rate' : 'Call for Price';
       return;
     }
     const q = Math.max(1, +document.getElementById('bm-qty').value || 1);
@@ -354,6 +476,8 @@ function injectModal() {
     ];
     if (type === 'packages') {
       lines.push(`*Price:* Please share the current package price`);
+    } else if (item.price == null) {
+      lines.push(`*Rate:* Please share the current scooter rental rate`);
     } else {
       lines.push(`*Rate:* ${inr(item.price)} ${item.unit}`);
       lines.push(`*Estimated total:* ${inr(item.price * q)}`);
